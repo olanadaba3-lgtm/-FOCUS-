@@ -4,6 +4,9 @@ import React, { useState } from 'react';
 export default function App() {
   const [activeTab, setActiveTab] = useState('Home');
   const [question, setQuestion] = useState('');
+  const [answer, setAnswer] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const subjects = [
     'Biology',
@@ -13,6 +16,39 @@ export default function App() {
     'English',
     'Aptitude'
   ];
+
+  async function teachMe() {
+    if (!question.trim()) {
+      setError('Please enter a topic first.');
+      return;
+    }
+
+    setLoading(true);
+    setError('');
+    setAnswer('');
+
+    try {
+      const response = await fetch('/api/teach', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ topic: question })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Teaching failed.');
+      }
+
+      setAnswer(data.answer);
+    } catch (err) {
+      setError(err.message || 'Connection failed.');
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <div className="app">
@@ -70,11 +106,18 @@ export default function App() {
               placeholder="Example: Photosynthesis"
             />
 
-            <button onClick={() => alert(
-              'AI teaching will be connected in the next development step.'
-            )}>
-              TEACH ME
+            <button onClick={teachMe} disabled={loading}>
+              {loading ? 'TEACHING...' : 'TEACH ME'}
             </button>
+
+            {error && <p className="error">{error}</p>}
+
+            {answer && (
+              <article className="answer">
+                <h3>FOCUS AI Explanation</h3>
+                <div className="answer-text">{answer}</div>
+              </article>
+            )}
           </section>
         )}
 
@@ -99,3 +142,4 @@ export default function App() {
     </div>
   );
 }
+
