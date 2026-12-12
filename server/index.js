@@ -3,13 +3,21 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import dotenv from 'dotenv';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-app.use(helmet());
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+app.use(helmet({
+  contentSecurityPolicy: false
+}));
+
 app.use(cors());
 app.use(express.json({ limit: '10mb' }));
 
@@ -37,6 +45,7 @@ app.post('/api/teach', async (req, res) => {
     }
 
     const { default: OpenAI } = await import('openai');
+
     const ai = new OpenAI({
       apiKey: process.env.OPENAI_API_KEY
     });
@@ -48,13 +57,8 @@ app.post('/api/teach', async (req, res) => {
           role: 'system',
           content: `You are FOCUS, a patient Grade 12 science teacher.
 Teach clearly and step by step.
-Explain difficult scientific terms in simple English.
-Include:
-1. Why this topic is important.
-2. Main explanation.
-3. Examples.
-4. A short summary.
-5. Five practice questions.
+Include why the topic is important, explanation,
+examples, summary and five practice questions.
 Use accurate educational information.`
         },
         {
@@ -70,12 +74,22 @@ Use accurate educational information.`
 
   } catch (error) {
     console.error('Teaching error:', error.message);
+
     res.status(500).json({
       error: 'Unable to teach this topic right now.'
     });
   }
 });
 
+const distPath = path.join(__dirname, '../dist');
+
+app.use(express.static(distPath));
+
+app.get('*', (req, res) => {
+  res.sendFile(path.join(distPath, 'index.html'));
+});
+
 app.listen(PORT, () => {
   console.log(`FOCUS server running on port ${PORT}`);
 });
+
