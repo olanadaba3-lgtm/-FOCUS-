@@ -1,0 +1,140 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4fa;
+  color: #17233d;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.header {
+  background: #101c36;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+.header h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.header p {
+  color: #b9c9e8;
+}
+
+.navigation {
+  display: flex;
+  justify-content: space-around;
+  background: white;
+  padding: 12px 5px;
+  position: sticky;
+  top: 0;
+  box-shadow: 0 2px 8px #00000015;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.navigation button {
+  background: transparent;
+  color: #52617c;
+  padding: 10px 8px;
+  border-radius: 8px;
+}
+
+.navigation button.active {
+  background: #173e82;
+  color: white;
+}
+
+main {
+  max-width: 750px;
+  margin: auto;
+  padding: 22px 16px;
+}
+
+.welcome {
+  background: #173e82;
+  color: white;
+  padding: 28px 20px;
+  border-radius: 14px;
+  margin-bottom: 28px;
+}
+
+.welcome h2 {
+  margin-bottom: 10px;
+}
+
+.subjects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+  margin-top: 16px;
+}
+
+.subjects button {
+  background: white;
+  color: #173e82;
+  padding: 24px 10px;
+  border-radius: 12px;
+  font-weight: bold;
+  box-shadow: 0 3px 10px #00000010;
+}
+
+.learning {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+}
+
+.learning h2 {
+  margin-bottom: 15px;
+}
+
+.learning p {
+  margin-bottom: 18px;
+}
+
+.learning input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ccd5e5;
+  border-radius: 9px;
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+.learning button {
+  width: 100%;
+  padding: 15px;
+  border-radius: 9px;
+  background: #173e82;
+  color: white;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 10px;
+  color: #78849a;
+  font-size: 13px;
+}
+
+@media (max-width: 360px) {
+  .navigation button {
+    font-size: 12px;
+    padding: 9px 5px;
+  }
+}
