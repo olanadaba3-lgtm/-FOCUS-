@@ -1,0 +1,2 @@
+# -FOCUS-
+Ai educational platform
